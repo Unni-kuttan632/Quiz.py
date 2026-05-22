@@ -1,0 +1,62 @@
+{% extends "quiz_app/base.html" %}
+{% load static %}
+{% load quiz_extras %}
+
+{% block title %}Take Quiz | Tech Quiz{% endblock %}
+
+{% block content %}
+{{ questions|json_script:"questions-data" }}
+
+<section class="quiz-shell">
+    <div class="quiz-topbar">
+        <div>
+            <p class="eyebrow">Tech MCQ Challenge</p>
+            <h1>Choose the best answer.</h1>
+        </div>
+        <div class="live-chip"><span></span> Tracking progress</div>
+        <div class="timer" aria-live="polite">
+            <span>Time Left</span>
+            <strong id="timer">30:00</strong>
+        </div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-label">
+            <span id="question-count">Question 1/{{ total_questions }}</span>
+            <span id="question-category">Category</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <form method="post" id="quiz-form" class="quiz-card">
+        {% csrf_token %}
+        {% for question in questions %}
+            <article class="question-slide{% if forloop.first %} is-active{% endif %}" data-question-index="{{ forloop.counter0 }}">
+                <div class="question-meta">
+                    <span>{{ question.category }}</span>
+                    <span>{{ question.difficulty }}</span>
+                </div>
+                <h2>{{ question.text }}</h2>
+                <div class="answer-list">
+                    {% for answer in question.answers %}
+                        <label class="answer-option">
+                            <input type="radio" name="question_{{ question.id }}" value="{{ answer.id }}">
+                            <span>{{ answer.text }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+
+        <div class="quiz-actions">
+            <button class="button button-secondary" type="button" id="prev-btn">Previous</button>
+            <button class="button" type="button" id="next-btn">Next</button>
+            <button class="button" type="submit" id="submit-btn">Submit Quiz</button>
+        </div>
+    </form>
+</section>
+
+<script src="{% static 'js/quiz.js' %}"></script>
+{% endblock %}

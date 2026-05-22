@@ -1,0 +1,41 @@
+{% extends "quiz_app/base.html" %}
+
+{% block title %}Quiz Result | Tech Quiz{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+    <p class="eyebrow">Your Result</p>
+    <h1>{{ score }}/{{ total }}</h1>
+    <p class="score-line">{{ percentage }}% score</p>
+    <div class="result-actions">
+        <a class="button" href="{% url 'quiz_app:restart' %}">Restart Quiz</a>
+        <a class="button button-secondary" href="{% url 'quiz_app:home' %}">Back Home</a>
+    </div>
+</section>
+
+<section class="review-list">
+    {% for row in results %}
+        <article class="review-card {% if row.is_correct %}correct{% else %}wrong{% endif %}">
+            <div class="review-status">
+                <span>{% if row.is_correct %}Correct{% else %}Review{% endif %}</span>
+                <strong>{{ row.question.category }}</strong>
+            </div>
+            <h2>{{ forloop.counter }}. {{ row.question.text }}</h2>
+            <p>
+                Your answer:
+                <strong>
+                    {% if row.selected_answer %}
+                        {{ row.selected_answer.text }}
+                    {% else %}
+                        Not answered
+                    {% endif %}
+                </strong>
+            </p>
+            <p>Correct answer: <strong>{{ row.correct_answer.text }}</strong></p>
+            {% if row.question.explanation %}
+                <p class="explanation">{{ row.question.explanation }}</p>
+            {% endif %}
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "quiz_app/base.html" %}
+
+{% block title %}Tech Quiz | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Beginner to intermediate</p>
+        <h1>Sharpen your tech basics in one focused quiz.</h1>
+        <p class="hero-text">
+            Answer {{ question_count }} multiple-choice questions across programming, web development,
+            computer fundamentals, networking, and DBMS.
+        </p>
+        <div class="hero-actions">
+            <a class="button" href="{% url 'quiz_app:restart' %}">Start Quiz</a>
+            <span class="live-chip"><span></span> Live session</span>
+            <span class="meta-pill">30 min timer</span>
+            <span class="meta-pill">Instant result</span>
+        </div>
+    </div>
+    <div class="hero-panel" aria-label="Quiz highlights">
+        <div>
+            <strong>{{ question_count }}</strong>
+            <span>Questions</span>
+        </div>
+        <div>
+            <strong>5</strong>
+            <span>Categories</span>
+        </div>
+        <div>
+            <strong>4</strong>
+            <span>Options each</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
